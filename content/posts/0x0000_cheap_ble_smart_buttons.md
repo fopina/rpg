@@ -26,7 +26,14 @@ tags:
 
 ## What I want to do with them
 
-The aim is to turn these into inexpensive Bluetooth buttons for Home Assistant. First, identify what the stock firmware advertises and whether a press can be detected without replacing it. If that is not practical, investigate whether the board can be reflashed or repurposed with replacement hardware.
+The aim is to turn these into inexpensive Bluetooth buttons for Home Assistant using the stock firmware. A persistent BLE connection is needed to receive button presses, which is not ideal for battery life, but it is enough for a first test.
+
+## Home Assistant integration
+
+- Installing [tagalong](https://github.com/jphein/tagalong), at the reviewed Git revision [`72a28318a9898e08c106edd38353250d88f5b417`](https://github.com/jphein/tagalong/tree/72a28318a9898e08c106edd38353250d88f5b417), for the first test. Confirm which revision actually gets installed.
+- The integration maintains a GATT connection and subscribes to button notifications on service `FFE0`, characteristic `FFE1`; compatibility with these particular iTags still needs testing.
+- A static security scan flagged that a nearby device may be able to impersonate an iTag and trigger button or presence events. Keep test automations low impact.
+- The optional fleet health script defaults to HTTP when sending a Home Assistant token; use a verified HTTPS endpoint if running it.
 
 ## Home Assistant: next steps
 
