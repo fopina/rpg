@@ -34,6 +34,7 @@ The aim is to turn these into inexpensive Bluetooth buttons for Home Assistant u
 - The integration maintains a GATT connection and subscribes to button notifications on service `FFE0`, characteristic `FFE1`; compatibility with these particular iTags still needs testing.
 - A static security scan flagged that a nearby device may be able to impersonate an iTag and trigger button or presence events. Keep test automations low impact.
 - The optional fleet health script defaults to HTTP when sending a Home Assistant token; use a verified HTTPS endpoint if running it.
+- HACS checks for updates but does not install them automatically. For a strict pin, back up `/config/custom_components/itag`, install the integration files from the reviewed commit above, remove the HACS repository tracking entry (not the integration files), verify the component directory remains, and restart Home Assistant. Confirm the installed revision before relying on the pin.
 
 ## Home Assistant: next steps
 
